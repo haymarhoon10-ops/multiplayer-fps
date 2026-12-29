@@ -1,0 +1,33 @@
+[package]
+name = "gridlock"
+version = "1.0.0"
+edition = "2021"
+description = "GRIDLOCK - multiplayer maze shooter (UDP client/server)"
+default-run = "client"
+autobins = false
+autoexamples = false
+
+[[bin]]
+name = "client"
+path = "client/src/main.rs"
+
+[[bin]]
+name = "server"
+path = "server/src/main.rs"
+
+[dependencies]
+shared = { path = "shared" }
+macroquad = "0.4"
+rand = "0.8"
+
+[workspace]
+members = ["shared"]
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
